@@ -1,0 +1,24 @@
+{
+  "name": "zendesk-playwright-tests",
+  "version": "1.0.0",
+  "description": "Playwright E2E test suite for Haraya Bank Zendesk (fraud ticket submission & read-only ticket viewing)",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:fraud": "playwright test --project=fraud-ticket",
+    "test:fraud:headed": "playwright test --project=fraud-ticket --headed",
+    "test:readonly": "playwright test --project=zendesk-readonly",
+    "test:guardrail": "playwright test --project=guardrail-unit",
+    "test:ui": "playwright test --ui",
+    "auth:setup": "playwright test --project=setup",
+    "auth:manual": "playwright codegen --save-storage=playwright/.auth/zendesk.json https://harayabank.zendesk.com/access/normal",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.0.0",
+    "dotenv": "^16.4.7",
+    "typescript": "^5.8.2"
+  }
+}
